@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Schlumpfgameryt - Linktree</title>
+  <style>
+    /* ---------- Allgemeines ---------- */
+    body {
+      margin:0;
+      font-family: 'Segoe UI', sans-serif;
+      color:#fff;
+      text-align:center;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+    }
+
+    /* Hintergrund animiert */
+    body::before {
+      content:"";
+      position:fixed;
+      top:0;left:0;right:0;bottom:0;
+      background:linear-gradient(270deg,#6e0dd0,#9146ff,#25D366,#ff0000,#5865f2);
+      background-size:1000% 1000%;
+      animation: backgroundShift 20s ease infinite;
+      z-index:-1;
+    }
+    @keyframes backgroundShift {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      padding:30px 20px;
+      animation: fadeInDown 1.2s ease forwards;
+    }
+    header h1 {
+      font-size:2.5em;
+      margin:0;
+      animation: neonGlow 2s infinite alternate;
+    }
+    header p {
+      margin-top:10px;
+      font-size:1.2em;
+      opacity:0.9;
+    }
+    @keyframes fadeInDown {
+      from{transform:translateY(-50px);opacity:0}
+      to{transform:translateY(0);opacity:1}
+    }
+    @keyframes neonGlow {
+      from {text-shadow:0 0 10px #fff,0 0 20px #ff00de,0 0 30px #ff00de;}
+      to {text-shadow:0 0 20px #fff,0 0 40px #00f0ff,0 0 60px #00f0ff;}
+    }
+
+    /* ---------- Menü ---------- */
+    nav {
+      position:fixed;
+      top:-70px;
+      left:0;
+      width:100%;
+      background:rgba(0,0,0,0.7);
+      backdrop-filter:blur(8px);
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      padding:12px 0;
+      transition:top 0.6s ease;
+      z-index:1000;
+    }
+    nav a {
+      color:#fff;
+      text-decoration:none;
+      font-weight:bold;
+      padding:8px 14px;
+      border-radius:6px;
+      transition:background 0.3s;
+    }
+    nav a:hover {
+      background:rgba(255,255,255,0.2);
+    }
+    nav.show {
+      top:0;
+    }
+
+    /* ---------- Linktree ---------- */
+    .link-list {
+      display:flex;
+      flex-direction:column;
+      gap:25px;
+      padding:20px;
+      max-width:600px;
+      margin:0 auto;
+    }
+    .link-item {
+      padding:20px;
+      border-radius:15px;
+      box-shadow:0 6px 16px rgba(0,0,0,0.5);
+      animation: float 6s ease-in-out infinite;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .link-item:hover {
+      transform:scale(1.05);
+      box-shadow:0 8px 22px rgba(0,0,0,0.7);
+    }
+    .link-item h2 {
+      margin-bottom:10px;
+      font-size:1.5em;
+    }
+    .link-item a, .link-item button {
+      color:#fff;
+      font-weight:bold;
+      text-decoration:none;
+      display:inline-block;
+      margin-top:10px;
+      background:rgba(255,255,255,0.15);
+      padding:12px 22px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .link-item a:hover, .link-item button:hover {
+      background:rgba(255,255,255,0.35);
+    }
+
+    /* Karten Farben */
+    .twitch {background:linear-gradient(135deg,#9146ff,#772ce8);}
+    .youtube {background:linear-gradient(135deg,#ff0000,#cc0000);}
+    .discord {background:linear-gradient(135deg,#5865f2,#4049c9);}
+    .whatsapp {background:linear-gradient(135deg,#25D366,#128C7E);}
+    .donate {background:linear-gradient(135deg,#27ae60,#1e8449);}
+    .album {background:linear-gradient(135deg,#3498db,#21618c);}
+
+    /* Floating Animation */
+    @keyframes float {
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-6px)}
+    }
+
+    /* ---------- Passwortseite ---------- */
+    #password-page {
+      display:none;
+      margin:100px auto;
+      max-width:350px;
+      padding:25px;
+      border-radius:15px;
+      background:#1e1e2fdd;
+      box-shadow:0 6px 16px rgba(0,0,0,0.7);
+    }
+    #password-page input {
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border:none;
+      border-radius:8px;
+      font-size:1em;
+    }
+    #password-page button {
+      padding:12px 24px;
+      border:none;
+      background:#3498db;
+      color:#fff;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+    }
+    #password-page button:hover {
+      background:#2980b9;
+    }
+    .error {color:#ff6b6b;margin-top:8px;}
+
+    /* ---------- Fotoalbum ---------- */
+    #album-content {display:none;}
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:15px;
+      padding:20px;
+      max-width:900px;
+      margin:0 auto;
+    }
+    .photo img {
+      width:100%;
+      border-radius:12px;
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .photo img:hover {
+      transform:scale(1.05);
+      box-shadow:0 6px 18px rgba(0,0,0,0.6);
+    }
+    .back-btn {
+      display:inline-block;
+      margin:20px;
+      padding:12px 22px;
+      border-radius:8px;
+      background:#ff4757;
+      color:#fff;
+      font-weight:bold;
+      text-decoration:none;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .back-btn:hover {
+      background:#e84118;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding:15px;
+      margin-top:40px;
+      font-size:0.9em;
+      opacity:0.8;
+    }
+  </style>
+</head>
+<body>
+  <!-- Menü -->
+  <nav id="menu">
+    <a href="#twitch">Twitch</a>
+    <a href="#youtube">YouTube</a>
+    <a href="#discord">Discord</a>
+    <a href="#whatsapp">WhatsApp</a>
+    <a href="#donate">Spenden</a>
+    <a href="#album">Fotoalbum</a>
+  </nav>
+
+  <header>
+    <h1>🌟 Schlumpfgameryt 🌟</h1>
+    <p>Finde mich hier 👇</p>
+  </header>
+
+  <main class="link-list" id="main-links">
+    <!-- Twitch -->
+    <div id="twitch" class="link-item twitch">
+      <h2>🎮 Twitch</h2>
+      <iframe 
+        src="https://player.twitch.tv/?channel=schlumpfgameryt&parent=localhost" 
+        frameborder="0" 
+        allowfullscreen="true" 
+        scrolling="no"
+        height="200" 
+        width="100%">
+      </iframe>
+      <a href="https://twitch.tv/schlumpfgameryt" target="_blank">Zum Kanal</a>
+    </div>
+
+    <!-- YouTube -->
+    <div id="youtube" class="link-item youtube">
+      <h2>▶️ YouTube</h2>
+      <iframe width="100%" height="200" 
+        src="https://www.youtube.com/embed/videoseries?list=UCIxT5-c5o2Y_7pjQL-cYXPw" 
+        title="YouTube Kanal" 
+        frameborder="0" 
+        allowfullscreen>
+      </iframe>
+      <a href="https://www.youtube.com/channel/UCIxT5-c5o2Y_7pjQL-cYXPw" target="_blank">Zum Kanal</a>
+    </div>
+
+    <!-- Discord -->
+    <div id="discord" class="link-item discord">
+      <h2>💬 Discord</h2>
+      <p>➡️ <a href="https://discord.gg/muEMUFEyR3" target="_blank">Server beitreten</a></p>
+    </div>
+
+    <!-- WhatsApp -->
+    <div id="whatsapp" class="link-item whatsapp">
+      <h2>📱 WhatsApp</h2>
+      <p>➡️ <a href="https://whatsapp.com/channel/0029VadbhFX3wtbDxLnfSb2C" target="_blank">Zum Kanal</a></p>
+    </div>
+
+    <!-- Spenden -->
+    <div id="donate" class="link-item donate">
+      <h2>💖 Spenden</h2>
+      <a href="https://soundalerts.com/@schlumpfgameryt" target="_blank">Unterstützen</a>
+    </div>
+
+    <!-- Fotoalbum -->
+    <div id="album" class="link-item album">
+      <h2>📷 Fotoalbum</h2>
+      <button onclick="openAlbum()">Zum Album (Passwort nötig)</button>
+    </div>
+  </main>
+
+  <!-- Passwortseite -->
+  <div id="password-page">
+    <h2>🔒 Passwort erforderlich</h2>
+    <input type="password" id="password-input" placeholder="Passwort eingeben"/>
+    <button onclick="checkPassword()">Bestätigen</button>
+    <p id="error-message" class="error"></p>
+  </div>
+
+  <!-- Fotoalbum -->
+  <div id="album-content">
+    <header>
+      <h1>📷 Mein Fotoalbum</h1>
+    </header>
+    <main class="gallery">
+      <div class="photo"><img src="https://picsum.photos/400/300?random=1" alt="Bild 1"/></div>
+      <div class="photo"><img src="https://picsum.photos/400/300?random=2" alt="Bild 2"/></div>
+      <div class="photo"><img src="https://picsum.photos/400/300?random=3" alt="Bild 3"/></div>
+      <div class="photo"><img src="https://picsum.photos/400/300?random=4" alt="Bild 4"/></div>
+    </main>
+    <a class="back-btn" onclick="goBack()">⬅ Zurück zum Linktree</a>
+  </div>
+
+  <footer>
+    <p>© 2025 Schlumpfgameryt | Made with ❤️</p>
+  </footer>
+
+  <script>
+    const password = "39102446";
+
+    function openAlbum(){
+      document.getElementById("main-links").style.display="none";
+      document.getElementById("password-page").style.display="block";
+    }
+
+    function checkPassword(){
+      const input = document.getElementById("password-input").value;
+      const error = document.getElementById("error-message");
+
+      if(input === password){
+        document.getElementById("password-page").style.display="none";
+        document.getElementById("album-content").style.display="block";
+      } else {
+        error.textContent = "❌ Falsches Passwort!";
+      }
+    }
+
+    function goBack(){
+      document.getElementById("album-content").style.display="none";
+      document.getElementById("main-links").style.display="flex";
+    }
+
+    // Enter-Taste aktivieren
+    document.addEventListener("keypress", function(e){
+      if(e.key === "Enter" && document.getElementById("password-page").style.display==="block"){
+        checkPassword();
+      }
+    });
+
+    // Menü einblenden beim Scrollen
+    window.addEventListener("scroll", () => {
+      const menu = document.getElementById("menu");
+      if(window.scrollY > 150){
+        menu.classList.add("show");
+      } else {
+        menu.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>
